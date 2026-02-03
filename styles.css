@@ -1,0 +1,340 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+  --mint: #b9f5ff;
+  --pink: #f6a7c2;
+  --soft-white: #f7f7fb;
+  --shadow: rgba(0, 0, 0, 0.25);
+  --glow: rgba(105, 218, 255, 0.65);
+  --panel: rgba(8, 13, 24, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1a2336, #06070c 60%);
+  color: #eaf6ff;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: min(90vw, 720px);
+  height: min(90vh, 820px);
+  display: grid;
+  place-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.ambient-glow {
+  position: absolute;
+  inset: 10% 5% 20% 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(83, 185, 255, 0.45), transparent 70%);
+  filter: blur(20px);
+  z-index: 0;
+}
+
+.robot {
+  position: relative;
+  width: 320px;
+  height: 520px;
+  transform-style: preserve-3d;
+  animation: idle 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.head {
+  position: relative;
+  width: 280px;
+  height: 220px;
+  margin: 0 auto;
+  background: linear-gradient(145deg, #ffffff, #d4d8e2);
+  border-radius: 120px 120px 90px 90px;
+  box-shadow: 0 25px 40px var(--shadow);
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.head::after {
+  content: "";
+  position: absolute;
+  inset: 12px 20px 40px;
+  background: linear-gradient(160deg, #1c222d, #090b11);
+  border-radius: 110px;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.ear {
+  position: absolute;
+  top: 70px;
+  width: 60px;
+  height: 80px;
+  background: linear-gradient(160deg, #fefefe, #cfd4de);
+  border-radius: 30px;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.ear::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 204, 102, 0.7);
+  box-shadow: 0 0 12px rgba(255, 204, 102, 0.8);
+}
+
+.ear.left {
+  left: -35px;
+}
+
+.ear.right {
+  right: -35px;
+}
+
+.antenna {
+  position: absolute;
+  top: -30px;
+  width: 10px;
+  height: 70px;
+  background: linear-gradient(#f7f7fb, #c8ccd4);
+  border-radius: 8px;
+}
+
+.antenna::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 4px solid #f7f7fb;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+.antenna.left {
+  left: 100px;
+}
+
+.antenna.right {
+  right: 100px;
+}
+
+.face {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  justify-items: center;
+  z-index: 2;
+}
+
+.eye {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #b2f0ff 55%, #50d4ff 90%);
+  border-radius: 50%;
+  box-shadow: inset 0 -12px 20px rgba(0, 0, 0, 0.35), 0 0 18px rgba(127, 231, 255, 0.8);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pupil {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0a0f1e 10%, #0f1a33 60%);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease-out;
+}
+
+.cheek {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  border-radius: 12px;
+  background: rgba(255, 179, 205, 0.8);
+  bottom: 8px;
+}
+
+.cheek.left {
+  left: 18px;
+}
+
+.cheek.right {
+  right: 18px;
+}
+
+.neck {
+  width: 70px;
+  height: 20px;
+  margin: -10px auto 0;
+  background: linear-gradient(#c9ced8, #9ea5b2);
+  border-radius: 10px;
+}
+
+.body {
+  position: relative;
+  width: 260px;
+  height: 210px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, #fefefe, #d7dbe4);
+  border-radius: 120px;
+  box-shadow: 0 20px 35px var(--shadow);
+  display: grid;
+  place-items: center;
+}
+
+.core {
+  width: 70px;
+  height: 30px;
+  border-radius: 20px;
+  background: rgba(93, 224, 255, 0.9);
+  box-shadow: 0 0 20px rgba(93, 224, 255, 0.9);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.arm {
+  position: absolute;
+  top: 320px;
+  width: 70px;
+  height: 160px;
+  background: linear-gradient(160deg, #fefefe, #cdd3dd);
+  border-radius: 40px;
+}
+
+.arm.left {
+  left: 10px;
+  transform: rotate(8deg);
+}
+
+.arm.right {
+  right: 10px;
+  transform: rotate(-8deg);
+}
+
+.hand {
+  position: absolute;
+  bottom: -10px;
+  left: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #f7f7fb, #cfd4de);
+}
+
+.legs {
+  position: absolute;
+  bottom: 10px;
+  width: 180px;
+  display: flex;
+  justify-content: space-between;
+  left: 70px;
+}
+
+.foot {
+  width: 70px;
+  height: 30px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #f7f7fb, #cfd4de);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+.speech {
+  background: var(--panel);
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  max-width: 420px;
+}
+
+.status {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.cta {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  background: linear-gradient(120deg, #52d7ff, #6ff7c8);
+  color: #0b111d;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+}
+
+.hidden {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes idle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes nod {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(18deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.robot.nod .head {
+  animation: nod 0.6s ease;
+}
+
+.robot.listening .core {
+  background: rgba(255, 155, 210, 0.9);
+  box-shadow: 0 0 25px rgba(255, 155, 210, 0.9);
+}
+
+.robot.happy .core {
+  background: rgba(110, 255, 197, 1);
+}
+
+.robot.standby {
+  opacity: 0.65;
+  filter: grayscale(0.2);
+}

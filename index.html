@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calixus.ai</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="scene" aria-live="polite">
+      <div class="ambient-glow"></div>
+      <div class="robot" id="robot">
+        <div class="antenna left"></div>
+        <div class="antenna right"></div>
+        <div class="head" id="head">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="face">
+            <div class="eye left" id="eye-left">
+              <span class="pupil"></span>
+            </div>
+            <div class="eye right" id="eye-right">
+              <span class="pupil"></span>
+            </div>
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+          </div>
+        </div>
+        <div class="neck"></div>
+        <div class="body" id="body">
+          <div class="core"></div>
+        </div>
+        <div class="arm left">
+          <div class="hand"></div>
+        </div>
+        <div class="arm right">
+          <div class="hand"></div>
+        </div>
+        <div class="legs">
+          <div class="foot left"></div>
+          <div class="foot right"></div>
+        </div>
+      </div>
+      <div class="speech" id="speech">Hi! I'm Calixus. Hover to wake me up.</div>
+      <div class="status" id="status">Camera: off</div>
+      <button class="cta" id="toggle-camera" type="button">Enable camera gestures</button>
+      <video id="video" autoplay muted playsinline class="hidden"></video>
+      <canvas id="overlay" class="hidden"></canvas>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
